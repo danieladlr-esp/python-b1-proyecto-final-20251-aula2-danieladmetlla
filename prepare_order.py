@@ -283,9 +283,9 @@ def select_products(self):
             dni_cajero = input("\nIngrese DNI del cajero: ").strip()
             cashier = self.find_cashier_by_dni(dni_cajero)
             if cashier:
-                print(f"✓ Cajero encontrado: {cashier.name}")
+                print(f"Cajero encontrado: {cashier.name}")
             else:
-                print("✗ Cajero no encontrado. Intente nuevamente.")
+                print("Cajero no encontrado. Intente nuevamente.")
         
         # PASO 3b: Buscar cliente por DNI
         customer = None
@@ -293,13 +293,13 @@ def select_products(self):
             dni_cliente = input("Ingrese DNI del cliente: ").strip()
             customer = self.find_customer_by_dni(dni_cliente)
             if customer:
-                print(f"✓ Cliente encontrado: {customer.name}")
+                print(f"Cliente encontrado: {customer.name}")
             else:
-                print("✗ Cliente no encontrado. Intente nuevamente.")
+                print("Cliente no encontrado. Intente nuevamente.")
         
         # PASO 3c: Inicializar Orden
         order = Order(cashier, customer)
-        print("\n✓ Orden inicializada correctamente")
+        print("\n Orden inicializada correctamente")
         
         # PASO 3d y 3e: Mostrar y seleccionar productos
         print("\nSelección de productos:")
@@ -309,7 +309,7 @@ def select_products(self):
         for product in selected_products:
             order.add(product)
         
-        print(f"\n✓ {len(selected_products)} productos agregados a la orden")
+        print(f"\n {len(selected_products)} productos agregados a la orden")
 
 # PASO 4: Mostrar Orden
         print("\n" + "="*60)
@@ -369,10 +369,10 @@ def select_products(self):
                     pass  # Si no existe, se crea nuevo
                 
                 manager.write(df)
-                print(f"✓ Orden guardada en: {file_path}")
+                print(f" Orden guardada en: {file_path}")
                 
             except Exception as e:
-                print(f"✗ Error al guardar la orden: {e}")
+                print(f" Error al guardar la orden: {e}")
     
     def run(self):
         """Método principal para ejecutar el sistema"""
@@ -430,7 +430,7 @@ def select_products(self):
                 input("\nPresione Enter para continuar...")
                 
         except Exception as e:
-            print(f"\n✗ Error en el sistema: {e}")
+            print(f"\n Error en el sistema: {e}")
             print("Por favor, verifique que los archivos CSV estén en la carpeta 'data/'")
 
 # Si se ejecuta directamente, iniciar el sistema
